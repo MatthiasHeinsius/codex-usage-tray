@@ -46,6 +46,12 @@ switch (args)
                 Console.Error.WriteLine(new string('x', 5000) + "end");
                 Console.Error.Flush();
             }
+            if (method == "disconnect")
+            {
+                Console.Error.Write("Codex app-server stopped.");
+                Console.Error.Flush();
+                return 0;
+            }
 
             if (method == "model/list")
             {
