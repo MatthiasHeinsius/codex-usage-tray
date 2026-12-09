@@ -76,7 +76,7 @@ the user's separate Codex CLI installation.
 DEVELOPMENT AND TEST DEPENDENCIES
 ===============================================================================
 
-Microsoft Testing Platform 2.5.1
+Microsoft Testing Platform 2.5.3
   Packages:
     Microsoft.Testing.Platform
     Microsoft.Testing.Platform.MSBuild
@@ -120,14 +120,14 @@ Other Microsoft test dependencies:
 
 xUnit.net
   Packages and versions:
-    xunit.v3.mtp-v2 4.0.2
-    xunit.v3.assert 4.0.2
-    xunit.v3.common 4.0.2
-    xunit.v3.core.mtp-v2 4.0.2
-    xunit.v3.extensibility.core 4.0.2
-    xunit.v3.runner.common 4.0.2
-    xunit.v3.runner.inproc.console 4.0.2
-    xunit.analyzers 2.2.0
+    xunit.v3.mtp-v2 4.0.4
+    xunit.v3.assert 4.0.4
+    xunit.v3.common 4.0.4
+    xunit.v3.core.mtp-v2 4.0.4
+    xunit.v3.extensibility.core 4.0.4
+    xunit.v3.runner.common 4.0.4
+    xunit.v3.runner.inproc.console 4.0.4
+    xunit.analyzers 2.4.0
   Projects:
     https://github.com/xunit/xunit
     https://github.com/xunit/xunit.analyzers
@@ -2268,7 +2268,7 @@ END OF coverlet.collector NOTICES AND INFORMATION
 
 
 ===============================================================================
-XUNIT.NET 4.0.2 LICENSE AND NOTICES
+XUNIT.NET 4.0.4 LICENSE AND NOTICES
 ===============================================================================
 
 Unless otherwise noted, the source code here is covered by the following license:
@@ -2318,7 +2318,7 @@ https://github.com/Microsoft/msbuild/blob/ab090d1255caa87e742cbdbc6d7fe904ecebd9
 
 
 ===============================================================================
-XUNIT ANALYZERS 2.2.0 LICENSE AND NOTICES
+XUNIT ANALYZERS 2.4.0 LICENSE AND NOTICES
 ===============================================================================
 
 Unless otherwise noted, the source code here is covered by the following license:
