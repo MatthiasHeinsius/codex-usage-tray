@@ -31,6 +31,7 @@ internal sealed class WindowsCodexProcessExecution : ICodexProcessExecution, IAs
 {
     internal const int MaxProtocolLineChars = 1_048_576;
     private const int MaxDiagnosticLineChars = 4_096;
+    private static readonly TimeSpan DiagnosticDrainTimeout = TimeSpan.FromMilliseconds(500);
     private static readonly Encoding Utf8WithoutByteOrderMark = new UTF8Encoding(false);
     private readonly SemaphoreSlim appServerGate = new(1, 1);
     private Process? appServer;
@@ -151,27 +152,32 @@ internal sealed class WindowsCodexProcessExecution : ICodexProcessExecution, IAs
         var line = new char[MaxDiagnosticLineChars];
         var next = 0;
         var count = 0;
-        int read;
-        while ((read = await reader.ReadAsync(buffer.AsMemory(), cancellationToken)
-                   .ConfigureAwait(false)) > 0)
+        try
         {
-            foreach (var character in buffer.AsSpan(0, read))
+            int read;
+            while ((read = await reader.ReadAsync(buffer.AsMemory(), cancellationToken)
+                       .ConfigureAwait(false)) > 0)
             {
-                if (character is '\r' or '\n')
+                foreach (var character in buffer.AsSpan(0, read))
                 {
-                    RecordLine();
-                    next = 0;
-                    count = 0;
-                    continue;
-                }
+                    if (character is '\r' or '\n')
+                    {
+                        RecordLine();
+                        next = 0;
+                        count = 0;
+                        continue;
+                    }
 
-                line[next] = character;
-                next = (next + 1) % line.Length;
-                count = Math.Min(count + 1, line.Length);
+                    line[next] = character;
+                    next = (next + 1) % line.Length;
+                    count = Math.Min(count + 1, line.Length);
+                }
             }
         }
-
-        RecordLine();
+        finally
+        {
+            RecordLine();
+        }
 
         void RecordLine()
         {
@@ -224,16 +230,16 @@ internal sealed class WindowsCodexProcessExecution : ICodexProcessExecution, IAs
             return;
         }
 
-        errorCancellation?.Cancel();
         TryStopProcess(process);
         try
         {
-            errorDrain?.Wait(TimeSpan.FromMilliseconds(500));
+            errorDrain?.Wait(DiagnosticDrainTimeout);
         }
         catch
         {
             // Cancellation or process shutdown can interrupt the diagnostic reader.
         }
+        errorCancellation?.Cancel();
         errorCancellation?.Dispose();
         process.Dispose();
     }
@@ -302,6 +308,19 @@ internal sealed class WindowsCodexProcessExecution : ICodexProcessExecution, IAs
                 }
 
                 line.Append(character);
+            }
+
+            // stdout can close before the stderr reader records the final diagnostic.
+            if (owner.appServerErrorDrain is { } drain)
+            {
+                try
+                {
+                    await drain.WaitAsync(DiagnosticDrainTimeout, cancellationToken).ConfigureAwait(false);
+                }
+                catch (Exception exception) when (exception is IOException or TimeoutException)
+                {
+                    // Report the disconnect even if the diagnostic pipe fails or stays open.
+                }
             }
 
             return line.Length == 0 ? null : line.ToString();
