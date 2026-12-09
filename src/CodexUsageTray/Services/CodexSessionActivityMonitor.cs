@@ -29,6 +29,7 @@ internal sealed record CodexSessionActivity(
 internal sealed class CodexSessionActivityMonitor : IDisposable
 {
     private const int MaxRecordBytes = 8 * 1024 * 1024;
+    private const int FingerprintWindowBytes = 16 * 1024;
     private static readonly TimeSpan RecentFileAge = TimeSpan.FromDays(2);
     private readonly object gate = new();
     private readonly object readGate = new();
@@ -236,11 +237,11 @@ internal sealed class CodexSessionActivityMonitor : IDisposable
                 FileShare.ReadWrite | FileShare.Delete);
             var endOffset = stream.Length;
             var state = sessions.GetValueOrDefault(path) ?? new SessionState(0, null, null);
-            // ponytail: logs append. Check the last complete record for rewrites;
+            // ponytail: logs append. Check the last complete record (or the tail of an oversized record);
             // detecting arbitrary edits earlier in the file would require a full rescan.
             if (endOffset < state.Offset
                 || (state.Fingerprint is { } fingerprint
-                    && !fingerprint.AsSpan().SequenceEqual(ReadFingerprint(stream, state.RecordStart, state.Offset))))
+                    && !fingerprint.AsSpan().SequenceEqual(ReadFingerprint(stream, state.FingerprintStart, state.Offset))))
             {
                 state = new SessionState(0, null, null);
             }
@@ -290,24 +291,27 @@ internal sealed class CodexSessionActivityMonitor : IDisposable
                     {
                         state = ReadRecord(state, record.GetBuffer().AsMemory(0, (int)record.Length));
                     }
-                    record.SetLength(0);
-                    oversizedRecord = false;
                     remaining = remaining[(newline + 1)..];
+                    var completedOffset = stream.Position - remaining.Length;
                     state = state with
                     {
-                        RecordStart = state.Offset,
-                        Offset = stream.Position - remaining.Length
+                        FingerprintStart = oversizedRecord
+                            ? Math.Max(0, completedOffset - FingerprintWindowBytes)
+                            : state.Offset,
+                        Offset = completedOffset
                     };
+                    record.SetLength(0);
+                    oversizedRecord = false;
                 }
             }
 
             if (oversizedRecord)
             {
-                var fingerprintStart = Math.Max(0, endOffset - 16 * 1024);
+                var fingerprintStart = Math.Max(0, endOffset - FingerprintWindowBytes);
                 state = state with
                 {
                     Offset = endOffset,
-                    RecordStart = fingerprintStart,
+                    FingerprintStart = fingerprintStart,
                     Fingerprint = ReadFingerprint(stream, fingerprintStart, endOffset),
                     OversizedRecord = true
                 };
@@ -320,7 +324,7 @@ internal sealed class CodexSessionActivityMonitor : IDisposable
             // Commit metadata and progress together; retry unfinished records on the next append.
             if (state.Offset > 0 && !oversizedRecord)
             {
-                state = state with { Fingerprint = ReadFingerprint(stream, state.RecordStart, state.Offset) };
+                state = state with { Fingerprint = ReadFingerprint(stream, state.FingerprintStart, state.Offset) };
             }
 
             sessions[path] = state;
@@ -344,7 +348,7 @@ internal sealed class CodexSessionActivityMonitor : IDisposable
     {
         stream.Position = start;
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        var buffer = new byte[(int)Math.Min(16 * 1024, end - start)];
+        var buffer = new byte[(int)Math.Min(FingerprintWindowBytes, end - start)];
         while (stream.Position < end)
         {
             var count = stream.Read(buffer, 0, (int)Math.Min(buffer.Length, end - stream.Position));
@@ -515,7 +519,7 @@ internal sealed class CodexSessionActivityMonitor : IDisposable
         long Offset,
         ObservedModel? Model,
         DateTimeOffset? LastTokenAt,
-        long RecordStart = 0,
+        long FingerprintStart = 0,
         byte[]? Fingerprint = null,
         bool OversizedRecord = false)
     {

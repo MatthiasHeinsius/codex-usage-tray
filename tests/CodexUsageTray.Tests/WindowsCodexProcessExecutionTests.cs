@@ -156,6 +156,30 @@ public sealed class WindowsCodexProcessExecutionTests
             });
     }
 
+    [Fact]
+    public async Task AppServerKeepsFinalUnterminatedDiagnosticOnDisconnect()
+    {
+        await WithCommandAsync(
+            $"""
+            @echo off
+            "{ProcessFixturePath}" app-server "%~dp0retry.marker"
+            """,
+            async (execution, _) =>
+            {
+                await execution.ExchangeLinesAsync(
+                    TimeSpan.FromSeconds(5),
+                    async lines =>
+                    {
+                        await CodexAppServerProtocol.InitializeAsync(lines);
+                        await CodexAppServerProtocol.SendAsync(lines, new { id = 2, method = "disconnect" });
+                        Assert.Null(await lines.ReadLineAsync());
+                        Assert.Equal("Codex app-server stopped.", lines.LastStandardErrorLine);
+                        return true;
+                    },
+                    TestContext.Current.CancellationToken);
+            });
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
