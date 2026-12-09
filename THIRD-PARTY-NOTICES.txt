@@ -143,8 +143,9 @@ The xUnit.net notice also identifies code adapted from MSBuild:
 BUILD AND CONTINUOUS-INTEGRATION TOOLS
 ===============================================================================
 
-.NET SDK and MSBuild 10.0
-  Minimum SDK: 10.0.405; latest installed 10.0.4xx patch
+.NET SDK and MSBuild 11.0
+  Minimum SDK: 11.0.101; latest installed 11.0.1xx patch
+  CI also installs the .NET 10 SDK for its Desktop Runtime when running tests.
   Project: https://github.com/dotnet/dotnet
   Copyright (c) .NET Foundation and Contributors
   Copyright (c) Microsoft Corporation. All rights reserved.

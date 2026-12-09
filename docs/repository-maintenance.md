@@ -4,7 +4,7 @@
 
 Dependabot checks NuGet packages, GitHub Actions, and the .NET SDK weekly. SDK updates change `global.json`; they do not update the separately pinned runtime in `src/CodexUsageTray/CodexUsageTray.csproj`.
 
-`global.json` permits the latest installed SDK patch in the 10.0.4xx feature band, starting at 10.0.405. CI installs the baseline version from that file. Keep locked-mode restore enabled when using a later SDK patch; a patch that changes implicit package requirements needs reviewed lock-file updates and a new SDK baseline before it can build.
+`global.json` permits the latest installed SDK patch in the 11.0.1xx feature band, starting at 11.0.101. CI installs the baseline version from that file. Workflows that run tests also install the .NET 10 SDK to supply the .NET 10 Desktop Runtime. Keep locked-mode restore enabled when using a later SDK patch. A patch that changes implicit package requirements needs reviewed lock-file updates and a new SDK baseline before it can build.
 
 The application and test projects each have a `packages.lock.json` recording exact package versions and content hashes, including the application's ILLink build dependency. The application project pins the `win-x64` framework packs separately, and the dependency snapshot records their resolved versions. Ordinary restore keeps the locked versions when package requirements have not changed. CI and `build-release.ps1` require locked-mode restore.
 
