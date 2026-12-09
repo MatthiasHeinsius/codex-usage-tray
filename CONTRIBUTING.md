@@ -7,8 +7,9 @@ in [SECURITY.md](SECURITY.md).
 
 ## Development
 
-Development requires 64-bit Windows and .NET SDK 10.0.405 or a later 10.0.4xx
-patch, as configured in [`global.json`](global.json). See [Build from source](README.md#build-from-source)
+Development requires 64-bit Windows and .NET SDK 11.0.101 or a later 11.0.1xx
+patch, as configured in [`global.json`](global.json). The tests also require the .NET 10 Desktop Runtime.
+See [Build from source](README.md#build-from-source)
 for the full build and release instructions.
 
 Before opening a pull request, run:

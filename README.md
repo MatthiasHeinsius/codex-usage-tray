@@ -124,7 +124,7 @@ If Windows denies access to saved preferences, the app uses the first-launch def
 
 ## Build from source
 
-Install [.NET SDK](https://dotnet.microsoft.com/download) 10.0.405 or a later 10.0.4xx patch, as configured in [`global.json`](global.json). The SDK uses the latest installed patch in that feature band. The bundled runtime remains separately pinned in the application project. Then run:
+Install [.NET SDK](https://dotnet.microsoft.com/download) 11.0.101 or a later 11.0.1xx patch, as configured in [`global.json`](global.json). The SDK uses the latest installed patch in that feature band. To run tests or run the app from a framework-dependent build, install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). The portable release bundles the runtime pinned in the application project. Then run:
 
 ```powershell
 dotnet build .\CodexUsageTray.slnx -c Release
