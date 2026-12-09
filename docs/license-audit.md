@@ -13,9 +13,9 @@ The test project directly references these packages:
 | Package | Version | Role |
 | --- | ---: | --- |
 | `Microsoft.Testing.Extensions.CodeCoverage` | 18.12.0 | Test-only coverage extension |
-| `xunit.v3.mtp-v2` | 4.0.2 | Test framework and Microsoft Testing Platform v2 runner |
+| `xunit.v3.mtp-v2` | 4.0.4 | Test framework and Microsoft Testing Platform v2 runner |
 
-The restored `tests/CodexUsageTray.Tests/obj/project.assets.json` also contains Microsoft Testing Platform 2.5.1, its MSBuild and telemetry extensions, Microsoft Application Insights 2.23.0, Microsoft Code Coverage dependencies, xUnit.net 4.0.2 runner components, and xUnit analyzers 2.2.0. The test lock file records `Microsoft.DiaSymReader` 2.2.12 and `Microsoft.Extensions.DependencyModel` 10.0.12. Use `dotnet package list --project tests/CodexUsageTray.Tests/CodexUsageTray.Tests.csproj --include-transitive` to reproduce the exact graph.
+The restored `tests/CodexUsageTray.Tests/obj/project.assets.json` also contains Microsoft Testing Platform 2.5.3, its MSBuild and telemetry extensions, Microsoft Application Insights 2.23.0, Microsoft Code Coverage dependencies, xUnit.net 4.0.4 runner components, and xUnit analyzers 2.4.0. The test lock file records `Microsoft.DiaSymReader` 2.2.12 and `Microsoft.Extensions.DependencyModel` 10.0.12. Use `dotnet package list --project tests/CodexUsageTray.Tests/CodexUsageTray.Tests.csproj --include-transitive` to reproduce the exact graph.
 
 The screenshot generator has no external package references. It only references the application project.
 
@@ -49,9 +49,9 @@ The [Sigstore 1.1.1](https://www.nuget.org/packages/Sigstore/1.1.1) package and 
 
 These packages are present in the source and test dependency graph, but `build-release.ps1` does not publish the test project. They are not part of `CodexUsageTray.exe`. Keep their notices in the repository-wide notice inventory. They do not need to be represented as components of the released application unless the distribution also contains test binaries or test tooling.
 
-### Microsoft Testing Platform 2.5.1
+### Microsoft Testing Platform 2.5.3
 
-`xunit.v3.mtp-v2` brings in `Microsoft.Testing.Platform`, `Microsoft.Testing.Platform.MSBuild`, `Microsoft.Testing.Extensions.Telemetry`, and `Microsoft.Testing.Extensions.TrxReport.Abstractions` 2.5.1. These packages come from [Microsoft TestFX](https://github.com/microsoft/testfx), declare MIT, and identify `Copyright (c) Microsoft Corporation`.
+`xunit.v3.mtp-v2` brings in `Microsoft.Testing.Platform`, `Microsoft.Testing.Platform.MSBuild`, `Microsoft.Testing.Extensions.Telemetry`, and `Microsoft.Testing.Extensions.TrxReport.Abstractions` 2.5.3. These packages come from [Microsoft TestFX](https://github.com/microsoft/testfx), declare MIT, and identify `Copyright (c) Microsoft Corporation`.
 
 The telemetry extension brings in Microsoft Application Insights 2.23.0 and supporting Microsoft libraries. Their package metadata declares MIT. Preserve the common Microsoft MIT attribution already included in the notice file.
 
@@ -59,9 +59,9 @@ The telemetry extension brings in Microsoft Application Insights 2.23.0 and supp
 
 The [Microsoft.Testing.Extensions.CodeCoverage 18.12.0 package](https://www.nuget.org/packages/Microsoft.Testing.Extensions.CodeCoverage/18.12.0) uses the Microsoft .NET Library license. Its package contains `License.txt` and `ThirdPartyNotices.txt`; preserve both files. The third-party notice identifies Mono.Cecil 0.11.6, Serilog 2.10.0, Serilog.Sinks.File 4.1.0, and Coverlet collector 3.1.2.
 
-### xUnit.net 4.0.2 and analyzers 2.2.0
+### xUnit.net 4.0.4 and analyzers 2.4.0
 
-The [xunit.v3.mtp-v2 4.0.2 package](https://www.nuget.org/packages/xunit.v3.mtp-v2/4.0.2) restores the xUnit.net assertion library, core, extensibility, common runner, and in-process runner at 4.0.2. It also restores xUnit analyzers 2.2.0. The packages declare Apache-2.0 and identify `Copyright (C) .NET Foundation`.
+The [xunit.v3.mtp-v2 4.0.4 package](https://www.nuget.org/packages/xunit.v3.mtp-v2/4.0.4) restores the xUnit.net assertion library, core, extensibility, common runner, and in-process runner at 4.0.4. It also restores xUnit analyzers 2.4.0. The packages declare Apache-2.0 and identify `Copyright (C) .NET Foundation`.
 
 - Include one complete copy of the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).
 - Preserve xUnit's license and the MIT notice for code adapted from MSBuild.
