@@ -10,12 +10,12 @@
       },
       "Sigstore": {
         "type": "Direct",
-        "requested": "[1.1.1, )",
-        "resolved": "1.1.1",
-        "contentHash": "5zWICtd+qivzZDcMQW2sxus4sS/05A0Zp+JLZCBeZhc6q1KPVfukVqK+99RBe4KDVm52TxjVYazTDJ2oSAytAg==",
+        "requested": "[1.2.0, )",
+        "resolved": "1.2.0",
+        "contentHash": "s6xbKh/ZTVRkO57WtP7ACaH2Qxs4sactFuvracQCuM7Fl4meaK6l5LSRGd7vFGYq/cZzAdqwSG1KzD+afa+MDw==",
         "dependencies": {
           "BouncyCastle.Cryptography": "2.7.0",
-          "Tuf": "1.1.1"
+          "Tuf": "1.2.0"
         }
       },
       "BouncyCastle.Cryptography": {
@@ -25,13 +25,14 @@
       },
       "Tuf": {
         "type": "Transitive",
-        "resolved": "1.1.1",
-        "contentHash": "r+suAWgnyJXiQs94MJFO/ID2kKcAHc/iqdHPrKDE7xoKuCBS6+2LG033FLTZSAxwzoGBeZM+lCBYkJYBe27IAw==",
+        "resolved": "1.2.0",
+        "contentHash": "V9XVGmwhqCbHLzQDno9g+zWTEeqLbE+V2pxrZxSYEL/LbnE99CBa5m7F8cpluI+C9vmREBNyIciKtYTcLd0yjg==",
         "dependencies": {
           "BouncyCastle.Cryptography": "2.7.0"
         }
       }
     },
+    "net10.0-windows7.0/linux-x64": {},
     "net10.0-windows7.0/win-x64": {}
   }
 }
